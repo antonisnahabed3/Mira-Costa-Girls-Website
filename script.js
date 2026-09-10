@@ -340,6 +340,9 @@ const activeSeasonSummaries = seasonSummaries;
 let activeCalendarMonths = calendarMonths;
 let activeCalendarEvents = calendarEvents;
 const scheduleView = new URLSearchParams(window.location.search).get("view");
+const scheduleSheetView = document.querySelector("[data-schedule-sheet-view]");
+const scheduleSheetActions = scheduleSheetView?.closest(".schedule")?.querySelector(".calendar-actions");
+const usesEmbeddedSchedule = Boolean(scheduleSheetView) && scheduleView !== "past" && scheduleView !== "records";
 const calendarSheetId = "1AXZmXIozSVJkObtWB_sMik6NyBT1zwOUKtNnugsqcmc";
 const calendarSheetGid = "0";
 const calendarSheetUrl = `https://docs.google.com/spreadsheets/d/${calendarSheetId}/gviz/tq?tqx=out:json&gid=${calendarSheetGid}`;
@@ -1072,11 +1075,17 @@ if (sheetCalendarMonth && sheetCalendarFrame) {
 
 const syncRecordView = () => {
   const showTeamRecords = scheduleView === "records";
-  document.querySelector(".results-panel").hidden = showTeamRecords;
-  teamRecords.hidden = !showTeamRecords;
+  if (scheduleSheetView) {
+    scheduleSheetView.hidden = !usesEmbeddedSchedule;
+  }
+  if (scheduleSheetActions) {
+    scheduleSheetActions.hidden = !usesEmbeddedSchedule;
+  }
+  document.querySelector(".results-panel").hidden = usesEmbeddedSchedule || showTeamRecords;
+  teamRecords.hidden = usesEmbeddedSchedule || !showTeamRecords;
 };
 
-if (resultsSeason) {
+if (resultsSeason && !usesEmbeddedSchedule) {
   const resultOptions = Object.keys(activeResults);
   const scheduleOptions = resultOptions.filter((season) => isGameSchedule(activeResults[season]));
   const pastOptions = resultOptions.filter((season) => !isGameSchedule(activeResults[season]));
@@ -1106,6 +1115,8 @@ if (resultsSeason) {
   renderResults();
   renderTeamRecords();
   resultsSeason.addEventListener("change", renderResults);
+  syncRecordView();
+} else if (usesEmbeddedSchedule) {
   syncRecordView();
 }
 
