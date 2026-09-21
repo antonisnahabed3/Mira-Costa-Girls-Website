@@ -3,8 +3,36 @@ const nav = document.querySelector("[data-nav]");
 const navToggle = document.querySelector("[data-nav-toggle]");
 const rosters = {
   "2026/2027": {
-    Varsity: [],
-    JV: [],
+    Varsity: [
+      { cap: "1", grade: "9", last: "Anderson", first: "Leyna" },
+      { cap: "1A", grade: "12", last: "Raker", first: "Darya" },
+      { cap: "2", grade: "11", last: "Wys", first: "Avah" },
+      { cap: "3", grade: "12", last: "Irvin", first: "Rebeca" },
+      { cap: "4", grade: "12", last: "Tate", first: "Hannah" },
+      { cap: "5", grade: "11", last: "Morgan", first: "Ella" },
+      { cap: "6", grade: "9", last: "Rappaport", first: "Shira" },
+      { cap: "7", grade: "11", last: "Jolls", first: "Riley" },
+      { cap: "8", grade: "11", last: "Gentzschein", first: "Laura" },
+      { cap: "9", grade: "11", last: "Paul", first: "Sky" },
+      { cap: "11", grade: "12", last: "Bullock", first: "Vivian" },
+      { cap: "12", grade: "9", last: "Kelly", first: "Zoe" },
+      { cap: "13", grade: "11", last: "Buckley", first: "Madison" },
+      { cap: "14", grade: "9", last: "Vagulans", first: "Matilda" },
+    ],
+    JV: [
+      { cap: "1", grade: "10", last: "Schroder", first: "Rose" },
+      { cap: "2", grade: "10", last: "Anderson", first: "Emma" },
+      { cap: "3", grade: "10", last: "Bayiz", first: "Defne" },
+      { cap: "4", grade: "10", last: "Roisman", first: "Natalie" },
+      { cap: "6", grade: "10", last: "McCarthy", first: "Maddy" },
+      { cap: "7", grade: "10", last: "O'Dell", first: "Emma" },
+      { cap: "8", grade: "10", last: "Brogan", first: "Anabelle" },
+      { cap: "10", grade: "10", last: "Guttig", first: "Emma" },
+      { cap: "11", grade: "10", last: "Parish", first: "Laney" },
+      { cap: "12", grade: "9", last: "Opreza", first: "Zoe" },
+      { cap: "22", grade: "10", last: "Smith", first: "Sophia" },
+      { cap: "23", grade: "9", last: "Manalo-Pavach", first: "Madison" },
+    ],
     FS: [],
   },
   "2025/2026": {
@@ -314,6 +342,7 @@ const rosterYear = document.querySelector("[data-roster-year]");
 const rosterTeam = document.querySelector("[data-roster-team]");
 const rosterTitle = document.querySelector("[data-roster-title]");
 const rosterCount = document.querySelector("[data-roster-count]");
+const rosterHead = document.querySelector(".roster-table thead tr");
 const rosterBody = document.querySelector("[data-roster-body]");
 const rosterPhoto = document.querySelector("[data-roster-photo]");
 const rosterPhotoImg = document.querySelector("[data-roster-photo-img]");
@@ -520,11 +549,27 @@ const renderRoster = () => {
   updateRosterPhoto(season, team);
   rosterTitle.textContent = `${season} ${teamName}`;
   rosterCount.textContent = `${players.length} players`;
+  const hasGrade = players.some((player) => player.grade);
+  if (rosterHead) {
+    rosterHead.innerHTML = hasGrade
+      ? `
+          <th scope="col">Cap</th>
+          <th scope="col">Grade</th>
+          <th scope="col">Last</th>
+          <th scope="col">First</th>
+        `
+      : `
+          <th scope="col">Cap</th>
+          <th scope="col">Last</th>
+          <th scope="col">First</th>
+        `;
+  }
   rosterBody.innerHTML = players
     .map(
       (player) => `
         <tr>
           <td>${player.cap}</td>
+          ${hasGrade ? `<td>${player.grade || ""}</td>` : ""}
           <td>${player.last}</td>
           <td>${player.first}</td>
         </tr>
