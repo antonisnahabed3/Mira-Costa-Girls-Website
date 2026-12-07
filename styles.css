@@ -807,6 +807,11 @@ h3 {
   line-height: 1;
 }
 
+.coach-nameplate h2.coach-name-long {
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
 .coach-bio {
   padding: clamp(20px, 3vw, 32px);
 }
